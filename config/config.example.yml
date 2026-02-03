@@ -1,0 +1,345 @@
+# Azure VM Management Configuration
+# ===================================
+# Copy this file to config/default.yml and customize for your environment
+# Environment-specific configs can override these defaults
+
+# Global Application Settings
+# ============================
+global:
+  environment: production          # development, staging, production
+  log_level: INFO                  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  debug_mode: false               # Enable detailed logging
+  max_retries: 3                  # Number of retries for failed operations
+  retry_delay: 5                  # Seconds between retries
+  timeout_seconds: 300            # Default operation timeout
+
+# Azure Cloud Settings
+# ====================
+azure:
+  # Cloud environment
+  cloud: AzureCloud               # AzureCloud, AzureChinaCloud, AzureUSGovernment
+  
+  # Default region for resources
+  location: eastus                # eastus, westus, westeurope, etc.
+  availability_zone: 1           # 1, 2, or 3 (if supported in region)
+  
+  # Resource naming conventions
+  naming:
+    prefix: ""                    # Prefix for all resource names (e.g., "prod-")
+    suffix: ""                    # Suffix for all resource names
+  
+  # Common tags for all resources
+  tags:
+    project: azure-vm-management
+    environment: production
+    team: operations
+    managed_by: terraform
+    cost_center: "123456"
+
+# Virtual Machine Defaults
+# =========================
+vm_defaults:
+  # Basic configuration
+  size: Standard_B2s              # VM SKU (B2s, D2s_v3, F2s_v2, etc.)
+  os_type: ubuntu                 # ubuntu, windows, centos, rhel
+  os_version: "24.04"             # 22.04, 20.04 for ubuntu
+  
+  # Storage configuration
+  osdisk_size_gb: 30              # OS disk size (minimum 30 GB)
+  osdisk_type: Premium_LRS        # Premium_LRS, Standard_LRS, StandardSSD_LRS
+  data_disk_size_gb: 100          # Additional data disk size
+  data_disk_count: 1              # Number of additional disks
+  data_disk_type: StandardSSD_LRS
+  
+  # Network settings
+  enable_public_ip: true          # Assign public IP address
+  enable_accelerated_networking: false  # Enable SR-IOV
+  network_interface_type: Accelerated   # Accelerated or Standard
+  
+  # Performance and features
+  auto_shutdown: false            # Enable automatic shutdown
+  auto_shutdown_time: "19:00"    # Shutdown time (HH:MM format)
+  hibernation_enabled: false      # Enable hibernation
+  boot_diagnostics: true          # Enable boot diagnostics
+  
+  # Image configuration
+  image_offer: UbuntuServer       # Image offer
+  image_publisher: Canonical      # Image publisher
+  image_sku: 24_04-lts-gen2       # Image SKU
+  
+  # Admin access
+  disable_password_auth: true     # Use SSH keys only
+  allow_admin_access: true        # Allow admin/root access
+
+# Monitoring and Observability
+# =============================
+monitoring:
+  enabled: true
+  
+  # Metrics collection
+  metrics_interval: 60            # Collection interval in seconds
+  metrics_batch_size: 10          # Batch metrics before sending
+  
+  # Data retention
+  retention_days: 30              # Metrics retention period
+  retention_policy: delete        # delete or archive
+  
+  # Alert thresholds
+  alerts:
+    enabled: true
+    cpu_threshold: 80             # CPU percentage
+    memory_threshold: 90          # Memory percentage
+    disk_threshold: 85            # Disk usage percentage
+    network_threshold: 100        # Network utilization percentage
+    alert_cooldown: 300           # Seconds between alerts
+  
+  # Performance baselines
+  baselines:
+    enabled: true
+    collection_days: 7            # Days to collect baseline data
+    anomaly_detection: true       # Enable anomaly detection
+  
+  # Logging
+  logging:
+    enabled: true
+    log_level: INFO
+    log_retention_days: 90
+    send_to_log_analytics: false  # Send to Azure Monitor
+
+# Networking Configuration
+# ========================
+networking:
+  # Virtual network
+  vnet_name: my-vnet
+  vnet_address_space: 10.0.0.0/16
+  
+  # Subnets
+  subnet_name: my-subnet
+  subnet_address_space: 10.0.1.0/24
+  
+  # Security groups
+  nsg_name: my-nsg
+  enable_ddos_protection: false
+  enable_flow_logs: true
+  
+  # DNS
+  dns_servers:
+    - 8.8.8.8
+    - 8.8.4.4
+  private_dns_zone: privatelink.database.windows.net
+  
+  # Network policies
+  network_policies:
+    allow_ssh: true
+    allow_rdp: false
+    allow_http: true
+    allow_https: true
+  
+  # Inbound rules
+  inbound_rules:
+    - name: AllowSSH
+      priority: 100
+      protocol: Tcp
+      source_port: "*"
+      destination_port: 22
+      access: Allow
+    - name: AllowHTTP
+      priority: 110
+      protocol: Tcp
+      source_port: "*"
+      destination_port: 80
+      access: Allow
+    - name: AllowHTTPS
+      priority: 120
+      protocol: Tcp
+      source_port: "*"
+      destination_port: 443
+      access: Allow
+
+# Security Configuration
+# ======================
+security:
+  # RBAC settings
+  enable_rbac: true
+  default_role: Contributor      # Contributor, Reader, VM Contributor
+  
+  # Key management
+  key_vault_name: my-keyvault
+  key_vault_enabled: true
+  encryption_enabled: true
+  encryption_algorithm: AES-256
+  
+  # Access control
+  require_mfa: false              # Require MFA for admin access
+  allowed_ip_addresses:
+    - 0.0.0.0/0                  # Restrict to specific IPs
+  
+  # Compliance
+  enable_compliance_monitoring: true
+  compliance_standards:
+    - CIS
+    - PCI-DSS
+  
+  # Firewall
+  firewall_enabled: false
+  firewall_rules: []
+  
+  # SSL/TLS
+  tls_version: "1.2"
+  certificate_validation: true
+
+# Backup and Disaster Recovery
+# =============================
+backup:
+  enabled: true
+  
+  # Backup settings
+  schedule: daily                 # hourly, daily, weekly, monthly
+  time: "02:00"                  # Backup time (HH:MM format)
+  frequency: 1                    # Run every X intervals
+  timezone: UTC
+  
+  # Retention policies
+  retention_days: 7              # Daily backup retention
+  retention_weeks: 4             # Weekly backup retention
+  retention_months: 12           # Monthly backup retention
+  retention_years: 1             # Yearly backup retention
+  
+  # Backup vault
+  vault_name: my-backup-vault
+  vault_redundancy: GeoRedundant  # Locally, ZoneRedundant, GeoRedundant
+  
+  # Backup options
+  backup_type: Full              # Full or Incremental
+  consistency_type: CrashConsistent  # CrashConsistent or FileSystemConsistent
+  instant_restore_enabled: true
+  
+  # Cross-region copy
+  cross_region_backup: false
+  secondary_region: westus
+
+# Maintenance and Updates
+# =======================
+maintenance:
+  # Patching
+  auto_patching_enabled: true
+  patching_schedule: Monthly
+  patch_day: Sunday              # Day of week for patches
+  patch_time: "03:00"           # Time for patches (HH:MM)
+  
+  # Reboot settings
+  reboot_if_required: true
+  reboot_outside_maintenance: false
+  
+  # Update settings
+  update_check_interval: 7       # Days between update checks
+  auto_apply_critical: true      # Auto-apply critical updates
+  
+  # Maintenance windows
+  maintenance_windows:
+    - day: Sunday
+      start_time: "02:00"
+      end_time: "04:00"
+
+# Scaling Configuration
+# =====================
+scaling:
+  # Auto-scaling
+  autoscale_enabled: false
+  min_instances: 1
+  max_instances: 5
+  
+  # Scale-out triggers
+  scale_out_threshold: 80        # CPU percentage
+  scale_out_increment: 1
+  scale_out_cooldown: 300        # Seconds
+  
+  # Scale-in triggers
+  scale_in_threshold: 20         # CPU percentage
+  scale_in_increment: 1
+  scale_in_cooldown: 600         # Seconds
+
+# Cost Management
+# ===============
+cost_management:
+  # Budgets
+  budget_limit: 10000            # Monthly budget in USD
+  budget_alert_threshold: 80     # Alert at 80% of budget
+  
+  # Reserved instances
+  use_reserved_instances: true
+  reservation_term: 3            # 1 or 3 years
+  
+  # Spot instances
+  use_spot_instances: false      # Use spot VMs for cost savings
+  spot_eviction_policy: Deallocate  # Deallocate or Delete
+  
+  # Cost optimization
+  right_sizing_enabled: true
+  shutdown_unused_vms: true
+  shutdown_threshold_days: 30    # Days of inactivity before shutdown
+
+# Disaster Recovery
+# =================
+disaster_recovery:
+  enabled: true
+  rpo_minutes: 15                # Recovery Point Objective
+  rto_minutes: 60                # Recovery Time Objective
+  
+  # Replication
+  replication_enabled: true
+  replication_target_region: westus
+  
+  # Failover settings
+  failover_priority: 1
+  auto_failover_enabled: false
+  
+  # Failback
+  failback_enabled: true
+  
+  # Test failover
+  test_failover_interval_days: 30
+
+# Integration Settings
+# ====================
+integrations:
+  # Azure Monitor
+  azure_monitor:
+    enabled: true
+    workspace_id: ""
+    api_key: ""
+  
+  # Azure DevOps
+  azure_devops:
+    enabled: false
+    organization: ""
+    project: ""
+  
+  # External services
+  slack_notifications:
+    enabled: false
+    webhook_url: ""
+  
+  email_alerts:
+    enabled: true
+    recipients:
+      - admin@example.com
+      - ops@example.com
+
+# Custom Scripts and Extensions
+# ==============================
+extensions:
+  # Custom script extension
+  custom_scripts:
+    enabled: false
+    script_uri: ""
+    command: ""
+  
+  # DSC (Desired State Configuration)
+  dsc:
+    enabled: false
+    configuration_url: ""
+  
+  # Other extensions
+  dependencies_agent: true
+  microsoft_monitoring_agent: true
