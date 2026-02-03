@@ -22,26 +22,17 @@ git checkout -b feature/your-feature-name
 ### 3. Make Changes
 
 - Write clean, readable code
-- Follow the project's code style (Black/Flake8)
-- Add docstrings to new functions
-- Include type hints for function parameters
+- Add meaningful comments for complex logic
+- Update documentation as needed
 
-### 4. Add Tests
-
-```bash
-# Create tests in tests/unit/ or tests/integration/
-# Run tests locally
-make test
-```
-
-### 5. Commit Changes
+### 4. Commit Changes
 
 ```bash
 git add .
 git commit -m "Brief description of changes"
 ```
 
-### 6. Push and Create Pull Request
+### 5. Push and Create Pull Request
 
 ```bash
 git push origin feature/your-feature-name

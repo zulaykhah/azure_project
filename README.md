@@ -1,6 +1,6 @@
 # Azure VM Management Project
 
-A comprehensive solution for managing Azure Virtual Machines with integrated monitoring, automation, and operational capabilities.
+A comprehensive solution for managing Azure Virtual Machines with integrated monitoring and operational capabilities.
 
 ## Overview
 
@@ -8,7 +8,6 @@ This project provides tools and scripts for provisioning, configuring, monitorin
 
 - **VM Provisioning**: Automated VM creation and configuration
 - **Monitoring**: Real-time performance metrics and diagnostics
-- **Automation**: CI/CD workflows for infrastructure deployment
 - **Access Control**: IAM policy management
 - **Backup & Recovery**: Disaster recovery configurations
 - **Networking**: Advanced networking setup and troubleshooting
@@ -17,7 +16,6 @@ This project provides tools and scripts for provisioning, configuring, monitorin
 
 ### Prerequisites
 - Azure CLI 2.50+
-- Python 3.9+
 - Git
 - VS Code (recommended)
 
@@ -28,28 +26,9 @@ This project provides tools and scripts for provisioning, configuring, monitorin
 git clone https://github.com/yourusername/azure-vm-management.git
 cd azure-vm-management
 
-# Install dependencies
-pip install -r requirements.txt
-
 # Configure Azure CLI
 az login
 az account set --subscription "your-subscription-id"
-```
-
-### Basic Usage
-
-```bash
-# Create a new VM
-python src/vm_manager.py create --name my-vm --os ubuntu
-
-# List all VMs
-python src/vm_manager.py list
-
-# Start monitoring
-python src/monitoring/monitor.py start --vm-name my-vm
-
-# Run diagnostics
-python src/diagnostics/diagnose.py --vm-name my-vm
 ```
 
 ## Project Structure
@@ -72,26 +51,14 @@ azure-vm-management/
 ├── setup.py                     # Package setup
 └── Makefile                     # Build commands
 ```
+## Project Structure
 
-## Key Features
-
-### VM Management
-- Create, delete, resize VMs
-- Manage disks and storage
-- Configure networking
-
-### Monitoring & Diagnostics
-- CPU, memory, disk utilization tracking
-- Network diagnostics
-- Agent health monitoring
-- Custom metrics support
-
-### Automation
-- GitHub Actions CI/CD
-- Infrastructure as Code templates
-- Scheduled maintenance tasks
-
-### Security
+```
+azure-vm-management/
+├── docs/                         # Documentation
+├── config/                       # Configuration files
+└── README.md                     # Project overview
+``` Security
 - Role-Based Access Control (RBAC)
 - Azure Key Vault integration
 - Network security groups
@@ -118,10 +85,9 @@ make docs
 ```
 
 ### Local Development
-
-```bash
-make install-dev
-make run-dev
+### Automation
+- Infrastructure as Code templates
+- Scheduled maintenance tasks
 ```
 
 ## Contributing
@@ -136,26 +102,12 @@ make run-dev
 ### Common Issues
 
 **VM Connection Failed**
-- Check security group rules
-- Verify VM is in "Ready" state
-- Confirm network connectivity
+## Documentation Details
 
-**Monitoring Agent Offline**
-- Verify agent version compatibility
-- Check network connectivity
-- Review agent logs
-
-See [TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) for detailed diagnostics.
-
-## License
-
-MIT License - see LICENSE file for details
-
-## Support
-
-For issues and questions:
-- Open an issue on GitHub
-- Check existing documentation
+Detailed guides are available in the docs/ folder:
+- Setup and configuration instructions
+- Troubleshooting guides
+- API referenceheck existing documentation
 - Review troubleshooting guide
 
 ## Resources
@@ -163,3 +115,6 @@ For issues and questions:
 - [Azure Documentation](https://docs.microsoft.com/azure/)
 - [Azure CLI Reference](https://docs.microsoft.com/cli/azure/)
 - [VM Best Practices](https://docs.microsoft.com/azure/virtual-machines/windows/tutorial-manage-vm)
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.

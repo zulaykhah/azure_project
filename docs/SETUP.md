@@ -2,10 +2,8 @@
 
 ## Prerequisites
 
-- Python 3.9+
 - Azure CLI 2.50+
 - Git
-- Pip package manager
 
 ## Installation Steps
 
@@ -16,25 +14,7 @@ git clone https://github.com/yourusername/azure-vm-management.git
 cd azure-vm-management
 ```
 
-### 2. Set Up Python Environment
-
-```bash
-# Create virtual environment
-python -m venv venv
-
-# Activate virtual environment
-source venv/bin/activate  # macOS/Linux
-# OR
-venv\Scripts\activate  # Windows
-```
-
-### 3. Install Dependencies
-
-```bash
-make install-dev
-```
-
-### 4. Configure Azure Credentials
+### 2. Configure Azure Credentials
 
 ```bash
 # Login to Azure
@@ -47,18 +27,7 @@ az account set --subscription "your-subscription-id"
 cat > .env << EOF
 AZURE_SUBSCRIPTION_ID=your-subscription-id
 AZURE_RESOURCE_GROUP=your-resource-group
-LOG_LEVEL=INFO
 EOF
-```
-
-### 5. Run Tests
-
-```bash
-# Unit tests only
-make test-unit
-
-# All tests
-make test
 ```
 
 ## Configuration
@@ -67,7 +36,6 @@ make test
 
 - `AZURE_SUBSCRIPTION_ID`: Your Azure subscription ID
 - `AZURE_RESOURCE_GROUP`: Target resource group
-- `LOG_LEVEL`: Logging level (DEBUG/INFO/WARNING/ERROR)
 
 ### Configuration Files
 
@@ -83,20 +51,6 @@ azure:
 monitoring:
   metrics_interval: 60
   retention_days: 30
-```
-
-## Development Workflow
-
-### Running Local Development Server
-
-```bash
-make run-dev
-```
-
-### Code Formatting
-
-```bash
-make format
 ```
 
 ### Linting

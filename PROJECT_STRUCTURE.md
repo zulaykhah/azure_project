@@ -2,50 +2,26 @@
 
 ## Overview
 
-This is a production-ready Azure VM Management project with complete documentation and CI/CD setup.
+This is a production-ready Azure VM Management project with complete documentation.
 
 ## Directory Structure
 
 ```
 azure-vm-management/
 │
-├── .github/
-│   ├── copilot-instructions.md    # AI Agent guidelines
-│   └── workflows/
-│       └── ci.yml                 # GitHub Actions CI/CD
-│
-├── src/                           # Source code
-│   ├── __init__.py               # CLI entry point
-│   ├── vm_manager.py             # Core VM operations
-│   ├── config.py                 # Configuration management
-│   ├── monitoring.py             # Metrics & diagnostics
-│   └── cli.py                    # Command-line interface
-│
-├── tests/                         # Test suite
-│   ├── conftest.py               # Pytest fixtures & mocks
-│   ├── unit_test.py              # VM Manager tests
-│   ├── integration_test.py        # Azure integration tests
-│   └── test_monitoring.py         # Monitoring tests
-│
 ├── docs/                          # Documentation
 │   ├── SETUP.md                  # Installation & setup guide
 │   ├── CONFIG.md                 # Configuration reference
 │   ├── TROUBLESHOOTING.md        # Troubleshooting guide
-│   ├── API.md                    # API documentation
-│   └── README.md                 # Main documentation (in root)
+│   └── API.md                    # API documentation
 │
 ├── config/
 │   └── config.example.yml        # Configuration template
 │
-├── Makefile                       # Build & run commands
 ├── README.md                      # Project overview
 ├── CONTRIBUTING.md               # Contribution guidelines
 ├── LICENSE                        # MIT License
-├── requirements.txt              # Python dependencies
-├── setup.py                      # Package setup
-├── .env.example                  # Environment template
-├── .gitignore                    # Git ignore rules
-└── .flake8                       # Linter configuration
+└── .gitignore                    # Git ignore rules
 ```
 
 ## Key Files
@@ -72,19 +48,15 @@ cd azure-vm-management
 ```
 
 ### 2. Install Dependencies
+## Key Files
 
-```bash
-make install-dev
-```
-
-### 3. Configure Azure
-
-```bash
-az login
-# Create .env file with your Azure credentials
-cp .env.example .env
-# Edit .env with your subscription and resource group
-```
+| File | Purpose | Key Content |
+|------|---------|------------|
+| `README.md` | Project overview | Features, quick start, documentation links |
+| `docs/SETUP.md` | Installation guide | Step-by-step setup instructions |
+| `docs/CONFIG.md` | Configuration | Environment variables, YAML configs |
+| `docs/API.md` | API reference | Information and examples |
+| `docs/TROUBLESHOOTING.md` | Common issues | Diagnostics and solutions |
 
 ### 4. Run Tests
 
@@ -138,40 +110,11 @@ make run-dev           # Run development server
 
 ## Main Components
 
-### VM Manager (`src/vm_manager.py`)
-- `create_vm()`: Create new virtual machines
-- `list_vms()`: List all VMs
-- `start_vm()`: Start a VM
-- `stop_vm()`: Stop a VM
-- `delete_vm()`: Delete a VM
-- `get_vm_status()`: Get VM status
-
-### Monitoring (`src/monitoring.py`)
-- `MetricsCollector`: Collect performance metrics (CPU, memory, disk, network)
-- `DiagnosticChecker`: Run diagnostic checks (connectivity, agent, disk)
-
-### Configuration (`src/config.py`)
-- Load from environment variables
-- Load from JSON/YAML files
-- Type-safe configuration access
-
-## CI/CD
-
-The project includes GitHub Actions workflows in `.github/workflows/`:
-- **ci.yml**: Runs tests and builds on every push/PR
-  - Tests on Python 3.9, 3.10, 3.11
-  - Runs linters
-  - Generates coverage reports
-  - Builds package distribution
-
-## Project Information
-
-- **Language**: Python 3.9+
-- **License**: MIT
-- **Azure SDK**: Latest (compute, network, monitor, resource)
-- **Testing**: Pytest with fixtures and mocks
-- **Code Quality**: Black, Flake8, MyPy
-- **CI/CD**: GitHub Actions
+See documentation files in `docs/` for detailed information on:
+- VM management capabilities
+- Monitoring and diagnostics
+- Configuration options
+- Troubleshooting guidance
 
 ## Next Steps
 
